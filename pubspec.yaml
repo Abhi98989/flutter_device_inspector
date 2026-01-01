@@ -1,6 +1,6 @@
 name: flutter_device_inspector
 description: "A Flutter plugin to inspect device details like model, RAM, CPU info, OS version, and more."
-version: 0.0.1
+version: 0.0.2
 homepage: https://github.com/yourusername/flutter_device_inspector
 
 environment:
@@ -9,6 +9,8 @@ environment:
 
 dependencies:
   flutter:
+    sdk: flutter
+  flutter_web_plugins:
     sdk: flutter
   plugin_platform_interface: ^2.0.2
   crypto: ^3.0.3

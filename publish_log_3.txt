@@ -1,0 +1,211 @@
+Resolving dependencies...
+Downloading packages...
+  characters 1.4.0 (1.4.1 available)
+  matcher 0.12.17 (0.12.18 available)
+  material_color_utilities 0.11.1 (0.13.0 available)
+  test_api 0.7.7 (0.7.8 available)
+Got dependencies!
+4 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+Publishing flutter_device_inspector 0.0.2 to https://pub.dev:
+├── CHANGELOG.md (<1 KB)
+├── LICENSE (1 KB)
+├── README.md (3 KB)
+├── analysis_options.yaml (<1 KB)
+├── analyze_log.txt (<1 KB)
+├── analyze_log_2.txt (<1 KB)
+├── android
+│   ├── build.gradle (1 KB)
+│   ├── settings.gradle (<1 KB)
+│   └── src
+│       ├── main
+│       │   ├── AndroidManifest.xml (<1 KB)
+│       │   └── kotlin
+│       │       └── com
+│       │           └── example
+│       │               └── flutter_device_inspector
+│       │                   ├── DeviceInfoNative.kt (<1 KB)
+│       │                   └── FlutterDeviceInspectorPlugin.kt (3 KB)
+│       └── test
+│           └── kotlin
+│               └── com
+│                   └── example
+│                       └── flutter_device_inspector
+│                           └── FlutterDeviceInspectorPluginTest.kt (1 KB)
+├── example
+│   ├── README.md (<1 KB)
+│   ├── analysis_options.yaml (1 KB)
+│   ├── android
+│   │   ├── app
+│   │   │   ├── build.gradle.kts (1 KB)
+│   │   │   └── src
+│   │   │       ├── debug
+│   │   │       │   └── AndroidManifest.xml (<1 KB)
+│   │   │       ├── main
+│   │   │       │   ├── AndroidManifest.xml (2 KB)
+│   │   │       │   ├── kotlin
+│   │   │       │   │   └── com
+│   │   │       │   │       └── example
+│   │   │       │   │           └── flutter_device_inspector_example
+│   │   │       │   │               └── MainActivity.kt (<1 KB)
+│   │   │       │   └── res
+│   │   │       │       ├── drawable
+│   │   │       │       │   └── launch_background.xml (<1 KB)
+│   │   │       │       ├── drawable-v21
+│   │   │       │       │   └── launch_background.xml (<1 KB)
+│   │   │       │       ├── mipmap-hdpi
+│   │   │       │       │   └── ic_launcher.png (<1 KB)
+│   │   │       │       ├── mipmap-mdpi
+│   │   │       │       │   └── ic_launcher.png (<1 KB)
+│   │   │       │       ├── mipmap-xhdpi
+│   │   │       │       │   └── ic_launcher.png (<1 KB)
+│   │   │       │       ├── mipmap-xxhdpi
+│   │   │       │       │   └── ic_launcher.png (1 KB)
+│   │   │       │       ├── mipmap-xxxhdpi
+│   │   │       │       │   └── ic_launcher.png (1 KB)
+│   │   │       │       ├── values
+│   │   │       │       │   └── styles.xml (<1 KB)
+│   │   │       │       └── values-night
+│   │   │       │           └── styles.xml (<1 KB)
+│   │   │       └── profile
+│   │   │           └── AndroidManifest.xml (<1 KB)
+│   │   ├── build
+│   │   │   └── reports
+│   │   │       └── problems
+│   │   │           └── problems-report.html (127 KB)
+│   │   ├── build.gradle.kts (<1 KB)
+│   │   ├── gradle
+│   │   │   └── wrapper
+│   │   │       └── gradle-wrapper.properties (<1 KB)
+│   │   ├── gradle.properties (<1 KB)
+│   │   └── settings.gradle.kts (<1 KB)
+│   ├── integration_test
+│   │   └── plugin_integration_test.dart (<1 KB)
+│   ├── ios
+│   │   ├── Flutter
+│   │   │   ├── AppFrameworkInfo.plist (<1 KB)
+│   │   │   ├── Debug.xcconfig (<1 KB)
+│   │   │   └── Release.xcconfig (<1 KB)
+│   │   ├── Runner
+│   │   │   ├── AppDelegate.swift (<1 KB)
+│   │   │   ├── Assets.xcassets
+│   │   │   │   ├── AppIcon.appiconset
+│   │   │   │   │   ├── Contents.json (2 KB)
+│   │   │   │   │   ├── Icon-App-1024x1024@1x.png (10 KB)
+│   │   │   │   │   ├── Icon-App-20x20@1x.png (<1 KB)
+│   │   │   │   │   ├── Icon-App-20x20@2x.png (<1 KB)
+│   │   │   │   │   ├── Icon-App-20x20@3x.png (<1 KB)
+│   │   │   │   │   ├── Icon-App-29x29@1x.png (<1 KB)
+│   │   │   │   │   ├── Icon-App-29x29@2x.png (<1 KB)
+│   │   │   │   │   ├── Icon-App-29x29@3x.png (<1 KB)
+│   │   │   │   │   ├── Icon-App-40x40@1x.png (<1 KB)
+│   │   │   │   │   ├── Icon-App-40x40@2x.png (<1 KB)
+│   │   │   │   │   ├── Icon-App-40x40@3x.png (<1 KB)
+│   │   │   │   │   ├── Icon-App-60x60@2x.png (<1 KB)
+│   │   │   │   │   ├── Icon-App-60x60@3x.png (1 KB)
+│   │   │   │   │   ├── Icon-App-76x76@1x.png (<1 KB)
+│   │   │   │   │   ├── Icon-App-76x76@2x.png (1 KB)
+│   │   │   │   │   └── Icon-App-83.5x83.5@2x.png (1 KB)
+│   │   │   │   └── LaunchImage.imageset
+│   │   │   │       ├── Contents.json (<1 KB)
+│   │   │   │       ├── LaunchImage.png (<1 KB)
+│   │   │   │       ├── LaunchImage@2x.png (<1 KB)
+│   │   │   │       ├── LaunchImage@3x.png (<1 KB)
+│   │   │   │       └── README.md (<1 KB)
+│   │   │   ├── Base.lproj
+│   │   │   │   ├── LaunchScreen.storyboard (2 KB)
+│   │   │   │   └── Main.storyboard (1 KB)
+│   │   │   ├── Info.plist (1 KB)
+│   │   │   └── Runner-Bridging-Header.h (<1 KB)
+│   │   ├── Runner.xcodeproj
+│   │   │   ├── project.pbxproj (23 KB)
+│   │   │   ├── project.xcworkspace
+│   │   │   │   ├── contents.xcworkspacedata (<1 KB)
+│   │   │   │   └── xcshareddata
+│   │   │   │       ├── IDEWorkspaceChecks.plist (<1 KB)
+│   │   │   │       └── WorkspaceSettings.xcsettings (<1 KB)
+│   │   │   └── xcshareddata
+│   │   │       └── xcschemes
+│   │   │           └── Runner.xcscheme (3 KB)
+│   │   ├── Runner.xcworkspace
+│   │   │   ├── contents.xcworkspacedata (<1 KB)
+│   │   │   └── xcshareddata
+│   │   │       ├── IDEWorkspaceChecks.plist (<1 KB)
+│   │   │       └── WorkspaceSettings.xcsettings (<1 KB)
+│   │   └── RunnerTests
+│   │       └── RunnerTests.swift (<1 KB)
+│   ├── lib
+│   │   └── main.dart (5 KB)
+│   ├── pubspec.yaml (3 KB)
+│   ├── test
+│   │   └── widget_test.dart (<1 KB)
+│   └── web
+│       ├── favicon.png (<1 KB)
+│       ├── icons
+│       │   ├── Icon-192.png (5 KB)
+│       │   ├── Icon-512.png (8 KB)
+│       │   ├── Icon-maskable-192.png (5 KB)
+│       │   └── Icon-maskable-512.png (20 KB)
+│       ├── index.html (1 KB)
+│       └── manifest.json (<1 KB)
+├── ios
+│   ├── Assets
+│   ├── Classes
+│   │   └── FlutterDeviceInspectorPlugin.swift (1 KB)
+│   ├── Resources
+│   │   └── PrivacyInfo.xcprivacy (<1 KB)
+│   └── flutter_device_inspector.podspec (1 KB)
+├── lib
+│   ├── deviceinfo_model.dart (<1 KB)
+│   ├── flutter_device_inspector.dart (1 KB)
+│   ├── flutter_device_inspector_web.dart (1 KB)
+│   └── src
+│       ├── web_stub.dart (<1 KB)
+│       └── web_utils.dart (2 KB)
+├── publish_log.txt (18 KB)
+├── publish_log_3.txt (<1 KB)
+├── pubspec.yaml (2 KB)
+└── test
+    ├── flutter_device_inspector_method_channel_test.dart (<1 KB)
+    └── flutter_device_inspector_test.dart (1 KB)
+
+Total compressed archive size: 127 KB.
+Validating package...
+Package validation found the following error:
+* line 2, column 1 of c:/Flutter%20UI/flutter_device_inspector/lib/flutter_device_inspector_web.dart: This package does not have flutter_web_plugins in the `dependencies` section of `pubspec.yaml`.
+    ╷
+  2 │ import 'package:flutter_web_plugins/flutter_web_plugins.dart';
+    │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+
+Package validation found the following 2 potential issues:
+* `dart analyze` found the following issue(s):
+  Analyzing lib, pubspec.yaml...
+  
+    error - lib\flutter_device_inspector_web.dart:2:8 - Target of URI doesn't exist: 'package:flutter_web_plugins/flutter_web_plugins.dart'. Try creating the file referenced by the URI, or try using a URI for a file that does exist. - uri_does_not_exist
+    error - lib\flutter_device_inspector_web.dart:6:28 - Undefined class 'Registrar'. Try changing the name to the name of an existing class, or creating a class with the name 'Registrar'. - undefined_class
+    error -[...]d
+     info - lib\flutter_device_inspector_web.dart:2:8 - The imported package 'flutter_web_plugins' isn't a dependency of the importing package. Try adding a dependency for 'flutter_web_plugins' in the 'pubspec.yaml' file. - depend_on_referenced_packages
+     info - lib\src\web_utils.dart:2:1 - 'dart:html' is deprecated and shouldn't be used. Use package:web and dart:js_interop instead. Try replacing the use of the deprecated member with the replacement. - deprecated_member_use
+  
+  9 issues found.
+  
+
+* 4 checked-in files are modified in git.
+  
+  Usually you want to publish from a clean git state.
+  
+  Consider committing these files or reverting the changes.
+  
+  Modified files:
+  
+  CHANGELOG.md
+  README.md
+  lib\flutter_device_inspector.dart
+  pubspec.yaml
+  
+  Run `git status` for more information.
+  
+Sorry, your package is missing a requirement and can't be published yet.
+For more information, see: https://dart.dev/tools/pub/cmd/pub-lish.
+Failed to update packages.

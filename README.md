@@ -1,17 +1,20 @@
 # Flutter Device Inspector 🔍
 
-A premium Flutter plugin for retrieving detailed hardware and software specifications from a device. It provides a simple, unified API to access unique device identifiers, RAM, CPU details, and more.
+A high-performance, cross-platform Flutter plugin for retrieving deep hardware and software specifications. It provides a unified API to access unique device identifiers, hardware metrics (RAM, CPU, Storage), and system identity across Android, iOS, and Web.
 
 [![pub package](https://img.shields.io/pub/v/flutter_device_inspector.svg)](https://pub.dev/packages/flutter_device_inspector)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-## 🚀 Features
+## 🚀 Key Features
 
-- **Unique Device ID**: Get a persistent unique identifier for the device.
-- **Hardware Specs**: Retrieve total RAM (GB), Total Storage (MB), and CPU information.
-- **Device Identity**: Get Model, Brand, and Manufacturer details.
-- **OS Information**: Access the current operating system version.
-- **Unified Model**: Fetch all data at once using the `DeviceInfo` model.
+- **🛡️ Constant Unique ID**: 
+  - **Mobile**: Persistent hardware-based identifiers.
+  - **Web**: Advanced **Fingerprinting** (SHA-256) that remains constant even after browser reinstallation.
+- **💾 Memory Insights**: Get total physical RAM formatted in **GB**.
+- **📂 Storage Metrics**: Retrieve total internal storage capacity in **MB**.
+- **⚙️ Processor Details**: Real-time CPU/Hardware name retrieval.
+- **🆔 Device Identity**: Manufacturer, Brand, and Model detection.
+- **🌐 Full Web Support**: Seamless integration for browser-based Flutter apps.
 
 ---
 
@@ -33,52 +36,54 @@ flutter pub get
 
 ## 🛠 Usage
 
-### 1. Import the package
+### 1. Unified Device Info (Recommended)
+Fetch all device details in a single asynchronous call using the `DeviceInfo` model.
+
 ```dart
 import 'package:flutter_device_inspector/flutter_device_inspector.dart';
+
+void getDetails() async {
+  DeviceInfo info = await FlutterDeviceInspector.getFullInfo();
+
+  print('Unique ID: ${info.deviceId}');
+  print('Model: ${info.model}');
+  print('RAM: ${info.ram}');           // e.g., "7.45 GB"
+  print('Storage: ${info.totalStorage}'); // e.g., "121845 MB"
+  print('CPU: ${info.cpu}');           // e.g., "Snapdragon 865"
+  print('OS: ${info.osVersion}');
+}
 ```
 
-### 2. Get All Device Info (Recommended)
-```dart
-DeviceInfo info = await FlutterDeviceInspector.getFullInfo();
+### 2. Individual Property Access
+If you only need a specific piece of information:
 
-print('Device ID: ${info.deviceId}');
-print('Model: ${info.model}');
-print('RAM: ${info.ram}');
-print('CPU: ${info.cpu}');
-print('OS Version: ${info.osVersion}');
-```
-
-### 3. Get Specific Information
 ```dart
 String? deviceId = await FlutterDeviceInspector.getDeviceId();
-String? model = await FlutterDeviceInspector.getDeviceModel();
 String? ram = await FlutterDeviceInspector.getTotalRam();
+String? storage = await FlutterDeviceInspector.getTotalStorage();
 ```
 
 ---
 
-## 📱 Platform Support & Implementation Details
+## 📱 Platform Implementation Details
 
-This plugin uses **Platform Channels** to communicate between Dart and the native operating system.
-
-| Feature | Android Implementation | iOS Implementation | Web Support |
+| Feature | Android | iOS | Web (Browser) |
 | :--- | :--- | :--- | :--- |
-| **Device ID** | `Settings.Secure.ANDROID_ID` | `identifierForVendor` | `localStorage` UUID |
-| **Model** | `android.os.Build.MODEL` | `UIDevice.current.model` | Browser Name |
-| **RAM** | `ActivityManager.MemoryInfo` (GB) | `ProcessInfo.physicalMemory` (GB) | `deviceMemory` (GB) |
-| **Storage** | `StatFs` (MB) | `systemSize` (MB) | ❌ (Not Accessible) |
-| **CPU** | `/proc/cpuinfo` (Hardware/Model) | `sysctlbyname` (brand string) | `hardwareConcurrency` |
-| **OS Version** | `Build.VERSION.RELEASE` | `UIDevice.current.systemVersion` | `navigator.platform` |
+| **Unique ID** | `Settings.Secure.ANDROID_ID` | `identifierForVendor` | **SHA-256 Fingerprint** |
+| **Model** | `Build.MODEL` | `UIDevice.model` | Browser Name (e.g. Chrome) |
+| **RAM** | `MemoryInfo.totalMem` (GB) | `physicalMemory` (GB) | `deviceMemory` (GB) |
+| **Storage** | `StatFs` (MB) | `systemSize` (MB) | *Not Accessible* |
+| **CPU** | `/proc/cpuinfo` parsing | `sysctl` brand string | `hardwareConcurrency` |
+| **OS Version** | `Build.VERSION.RELEASE` | `systemVersion` | `navigator.platform` |
 
-### How it works:
-1. **Dart Side**: When you call `getDeviceId()`, Flutter sends a message over a `MethodChannel` named `flutter_device_inspector`.
-2. **Native Side**: 
-   - On **Android**, the Kotlin code receives this message and queries the Android System APIs.
-   - On **iOS**, the Swift code receives the message and queries the iOS `UIDevice` or `ProcessInfo` APIs.
-3. **Response**: The native value is sent back across the channel to your Dart code as a `Future`.
+### 🔒 About the Web Unique ID
+The Web ID is generated using **Browser Fingerprinting**. It combines hardware properties (CPU cores, RAM, Screen resolution) and browser metadata to create a unique SHA-256 hash. 
+- **Persistence**: Unlike cookies or localStorage, this ID remains the same even if the user uninstalls and reinstalls the browser, as it is derived from the device's hardware signature.
 
-> **Note on Web Support**: This plugin now fully supports the Web platform! It generates a **Constant Unique ID** using browser fingerprinting (SHA-256 hash of hardware and browser properties). This ID remains the same even if the user clears their cache or **uninstalls/reinstalls the browser**, as it is tied to the device's hardware configuration (CPU, RAM, Screen, etc.).
+---
+
+## 🧪 Example App
+The project includes a premium example app (Material 3) located in the `example/` folder. It demonstrates how to build a professional device dashboard using this plugin.
 
 ---
 

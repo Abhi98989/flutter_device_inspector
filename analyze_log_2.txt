@@ -1,0 +1,5 @@
+Analyzing flutter_device_inspector...                           
+
+   info - 'dart:html' is deprecated and shouldn't be used. Use package:web and dart:js_interop instead - lib\src\web_utils.dart:2:1 - deprecated_member_use
+
+1 issue found. (ran in 2.0s)
