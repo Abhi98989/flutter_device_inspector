@@ -1,0 +1,6 @@
+Analyzing flutter_device_inspector...                           
+
+warning - Unused import: 'dart:math' - lib\src\web_utils.dart:1:8 - unused_import
+   info - 'dart:html' is deprecated and shouldn't be used. Use package:web and dart:js_interop instead - lib\src\web_utils.dart:3:1 - deprecated_member_use
+
+2 issues found. (ran in 1.9s)
